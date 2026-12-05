@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>積を分ける積分｜解説</title>
+    <link rel="stylesheet" href="../../Css/sekibunn.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP&display=swap" rel="stylesheet">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <p><a href="../../index.html">積を分ける積分</a></p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../../App/home.html">ホーム</a></li>
+                <li><a href="../../App/test.html">今週のテスト</a></li>
+                <li><a href="../../App/past.html">過去問</a></li>
+                <li><a href="../../App/article.html">記事</a></li>
+                <li><a href="">自己満Q&A</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>           
+            </div>
+        </nav>
+    </header>
+    <div class="title">
+        <p class="title-num">行列テストNo.4</p>
+        <ul>
+            <li><a href="../question/matrix4.html">問題</a></li>
+            <li class="Q"><a href="./matrix4-answer.html">解説</a></li>
+        </ul>
+    </div>
+    <div class="question">
+        <p>\( \scriptsize A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 3 & 0 \\ 2 & 0 & 1 \end{pmatrix},
+        \scriptsize B = \begin{pmatrix} 1 & 0 & 3 & 1 \\ 2 & 1 & 3 & 0 \\ 3 & 0 & 6 & 1 \\ 4 & 1 & 0 & 1 \end{pmatrix} \)</p><br>
+        <ul>
+            <li>(1)の答え： \( -19 \)</li><br>
+            <li>(2)の答え： \( -19　補足：転置しても行列式の値は変わらない \)</li><br>
+            <li>(3)の答え： \( -15 \)</li><br>
+            <li>(4)の答え： \( \dfrac{1}{19}\begin{pmatrix} -3 & 2 & 9 \\ 2 & 5 & -6 \\ 6 & -4 & 1 \end{pmatrix} \)</li><br>
+            <li>(5)の答え： \( (x + y + z = 0) \), (\( x \ne y \) または \( y \ne z \)) 
+                <p>解説：</p>
+                <p>\( C = \scriptsize \begin{pmatrix} x & y & z \\ z & x & y \\ y & z & x \end{pmatrix} \) とおく。</p><br>
+                \( \scriptsize \hspace{35px} \begin{flalign}
+                & \det(C) \\
+                & = \scriptsize \begin{vmatrix} x + y + z & y & z \\ x + y + z & x & y \\ x + y + z & z & x \end{vmatrix} \\
+                & = \scriptsize \begin{vmatrix} x + y + z & y & z \\ 0 & x - y & y - z \\ 0 & z - y & x - z \end{vmatrix} \\
+                & = (x + y + z)\scriptsize \begin{vmatrix} x - y & y - z \\ z - y & x - z \end{vmatrix} \\
+                & = (x + y + z)\{ (x - y)(x - z) + (y - z)^2 \} \\
+                & = (x + y + z)\{ x^2 + y^2 + z^2 - xy - yz - zx \} \\
+                & = \dfrac{1}{2}(x + y + z)\{ (x - y)^2 + (y - z)^2 + (z - x)^2 \} \\
+                \end{flalign} \) <br><br>
+                <p>逆行列が存在する条件は \( \det(C) \ne 0 \) より</p>
+                \( (x + y + z \ne 0) \), (\( x \ne y \) または \( y \ne z \))
+            </li>
+        </ul>
+    </div>
+    <div class="footer"></div>
+    <script src="./home.js"></script>
+</body>
+</html>
