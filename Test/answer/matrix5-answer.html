@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>積を分ける積分｜解説</title>
+    <link rel="stylesheet" href="../../Css/sekibunn.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP&display=swap" rel="stylesheet">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <p><a href="../../index.html">積を分ける積分</a></p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../../App/home.html">ホーム</a></li>
+                <li><a href="../../App/test.html">今週のテスト</a></li>
+                <li><a href="../../App/past.html">過去問</a></li>
+                <li><a href="../../App/article.html">記事</a></li>
+                <li><a href="">自己満Q&A</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>           
+            </div>
+        </nav>
+    </header>
+    <div class="title">
+        <p class="title-num">行列テストNo.5</p>
+        <ul>
+            <li><a href="../question/matrix5.html">問題</a></li>
+            <li class="Q"><a href="./matrix5-answer.html">解説</a></li>
+        </ul>
+    </div>
+    <div class="question">
+        <p>\( \scriptsize A = \begin{pmatrix} 7 & 8 \\ -2 & -3 \end{pmatrix},
+        \scriptsize B = \begin{pmatrix} 1 & 0 & -1 \\ 1 & 2 & 1 \\ 2 & 2 & 3 \end{pmatrix},
+        \scriptsize \vec{v} = \begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix} \)</p><br>
+        <ul>
+            <li>
+                <details>
+                    <summary>(1) 行列\( A \) の固有値・固有ベクトルを求めよ。ただし、固有ベクトルに係数はつけなくてよい。</summary>
+                        <div class="content">
+                            <p>答え：\( \lambda=5, -1, \quad \vec{p} = \begin{pmatrix}-4\\1\end{pmatrix}, \begin{pmatrix}-1\\1\end{pmatrix} \)</p>
+                            <p>解説：</p>
+                            <p>まず、固有方程式を解く。</p>
+                            \[ \det(A-\lambda E)= \begin{vmatrix} 7-\lambda&8\\ -2&-3-\lambda \end{vmatrix}=0 \]
+                            <p>これを展開して整理すると、</p>
+                            \[ (7-\lambda)(-3-\lambda)+16=0 \]
+                            \[ \lambda^2-4\lambda-5=0 \]
+                            \[ (\lambda-5)(\lambda+1)=0 \]
+                            <p>したがって、固有値は</p>
+                            \[\boxed{\lambda=5, -1}\]
+                            <p>➀ 固有値 \(\lambda=5\) のとき</p>
+                            \[ (A-5E)\vec{p_1}=\vec{0} \]
+                            \[ \begin{pmatrix} 2&8\\ -2&-8 \end{pmatrix} \begin{pmatrix}x\\y\end{pmatrix} =\begin{pmatrix}0\\0\end{pmatrix} \]
+                            \[ \vec{p_1}= \begin{pmatrix}-4\\1\end{pmatrix} \]
+                            <p>➁ 固有値 \(\lambda=-1\) のとき</p>
+                            \[ (A+E)\vec{p_2}=\vec{0} \]
+                            \[ \begin{pmatrix} 8&8\\ -2&-2 \end{pmatrix} \begin{pmatrix}x\\y\end{pmatrix} =\begin{pmatrix}0\\0\end{pmatrix} \]
+                            \[ \vec{p_2}= \begin{pmatrix}-1\\1\end{pmatrix} \]
+                            <p>以上より、固有ベクトルは</p>
+                            \[
+                            \boxed{
+                                \vec{p}_1= \begin{pmatrix}-4\\1\end{pmatrix},
+                                \quad
+                                \vec{p}_2= \begin{pmatrix}-1\\1\end{pmatrix}
+                            }
+                            \]
+                    </div>
+                </details>
+            </li><br>
+            <li>
+                <details>
+                    <summary>(2) 行列\( B \) の固有値・固有ベクトルを求めよ。ただし、固有ベクトルに係数はつけなくてよい。</summary>
+                    <div class="content">
+                        <p>答え：\( \lambda=1,2,3, \quad \vec{p} = \begin{pmatrix}-1\\1\\0\end{pmatrix},
+                                    \begin{pmatrix}-2\\1\\2\end{pmatrix},
+                                    \begin{pmatrix}-1\\1\\2\end{pmatrix} \)</p>
+                        <p>解説：</p>
+                        <p>まず、固有方程式を解く。</p>
+                        \[ \det(B-\lambda E)=\begin{vmatrix}1-\lambda&0&-1\\1&2-\lambda&1\\2&2&3-\lambda \end{vmatrix} = 0 \]
+                        \[ \Rightarrow -(\lambda-1)(\lambda-2)(\lambda-3)=0 \]　(余因子分解での計算がおすすめ)
+                        \[ \therefore \boxed{\lambda=1,2,3} \]
+                        <p>➀ 固有値 \(\lambda=1\) のとき</p>
+                        \[ (B-E)\vec{p_1}=\vec{0} \]
+                        \[ \begin{pmatrix} 0&0&-1\\ 1&1&1\\ 2&2&2 \end{pmatrix} \begin{pmatrix}x\\y\\z\end{pmatrix} = \vec{0} \]
+                        \[ \vec{p}_1=\begin{pmatrix}-1\\1\\0\end{pmatrix} \]
+                        <p>➁ 固有値 \(\lambda=2\) のとき</p>
+                        \[ (B-2E)\vec{p_2}=\vec{0} \]
+                        \[ \begin{pmatrix} -1&0&-1\\ 1&0&1\\ 2&2&1 \end{pmatrix} \begin{pmatrix}x\\y\\z\end{pmatrix} = \vec{0} \]
+                        \[ \vec{p}_2=\begin{pmatrix}-2\\1\\2\end{pmatrix} \]
+                        <p>➂ 固有値 \(\lambda=3\) のとき</p>
+                        \[ (B-3E)\vec{p_3}=\vec{0} \]
+                        \[ \begin{pmatrix} -2&0&-1\\ 1&-1&1\\ 2&2&0 \end{pmatrix} \begin{pmatrix}x\\y\\z\end{pmatrix} = \vec{0} \]
+                        \[ \vec{p}_3=\begin{pmatrix}-1\\1\\2\end{pmatrix} \]
+                        <p>以上より、固有ベクトルは</p>
+                        \[
+                        \boxed{
+                            \vec{p}_1=\begin{pmatrix}-1\\1\\0\end{pmatrix},
+                            \quad
+                            \vec{p}_2=\begin{pmatrix}-2\\1\\2\end{pmatrix},
+                            \quad
+                            \vec{p}_3=\begin{pmatrix}-1\\1\\2\end{pmatrix}
+                        }
+                        \]
+                    </div>
+                </details>
+            </li><br>
+            <li>
+                <details>
+                    <summary>(3) \( \vec{v} \) を行列 \( B \) の固有ベクトルを基底として分解せよ。</summary>
+                    <div class="content">
+                        <p>答え：\( \vec{v}= \begin{pmatrix}-1\\1\\0\end{pmatrix} -4\begin{pmatrix}-2\\1\\2\end{pmatrix} +4\begin{pmatrix}-1\\1\\2\end{pmatrix} \)</p>
+                        <p>解説：</p>
+                        <p>求める分解を次のようにおく。</p>
+                        \[\vec{v}=a\vec{p}_1+b\vec{p}_2+c\vec{p}_3\]
+                        <p>各ベクトルを代入すると、</p>
+                        \[ \begin{pmatrix}3\\1\\0\end{pmatrix} = a\begin{pmatrix}-1\\1\\0\end{pmatrix} +b\begin{pmatrix}-2\\1\\2\end{pmatrix} +c\begin{pmatrix}-1\\1\\2\end{pmatrix} \]
+                        <p>成分ごとに比較すると、</p>
+                        \[ \begin{cases} -a-2b-c=3\\ a+b+c=1\\ 2b+2c=0 \end{cases} \]
+                        <p>これを解くと、</p>
+                        \[ a=1,\quad b=-4,\quad c=4 \]
+                        <p>したがって、求める分解は</p>
+                        \[ \boxed{ \vec{v}= \begin{pmatrix}-1\\1\\0\end{pmatrix} -4\begin{pmatrix}-2\\1\\2\end{pmatrix} +4\begin{pmatrix}-1\\1\\2\end{pmatrix} } \]                        
+                    </div>
+                </details>
+            </li><br>
+            <li>
+                <details>
+                    <summary>(4) \( B\vec{v} \) を行列 \( B \) の固有ベクトルを基底として分解せよ。</summary>
+                    <div class="content">
+                        <p>答え：\( B\vec{v} = \begin{pmatrix}-1\\1\\0\end{pmatrix} -8\begin{pmatrix}-2\\1\\2\end{pmatrix} +12\begin{pmatrix}-1\\1\\2\end{pmatrix} \)</p>
+                        <p>解説：</p>
+                        <p>前問より、ベクトル \(\vec{v}\) を固有ベクトルを基底として表すと、</p>
+                        \[\vec{v}=\vec{p}_1-4\vec{p}_2+4\vec{p}_3\]
+                        <p>また、それぞれの固有ベクトルに対応する固有値は、</p>
+                        \[\lambda_1=1,\quad\lambda_2=2,\quad\lambda_3=3\]
+                        <p>である。</p>
+                        <p>また、固有ベクトルの定義より、</p>
+                        \[B\vec{p}_1=\lambda_1\vec{p}_1,\quad B\vec{p}_2=\lambda_2\vec{p}_2,\quad B\vec{p}_3=\lambda_3\vec{p}_3\]
+                        <p>したがって、</p>
+                        \[
+                        \begin{aligned}
+                        B\vec{v}
+                        &=B(\vec{p}_1-4\vec{p}_2+4\vec{p}_3)\\
+                        &=B\vec{p}_1-4B\vec{p}_2+4B\vec{p}_3\\
+                        &=\vec{p}_1-8\vec{p}_2+12\vec{p}_3
+                        \end{aligned}
+                        \]
+                        <p>よって、求める分解は</p>
+                        \[\boxed{B\vec{v}= \begin{pmatrix}-1\\1\\0\end{pmatrix} -8\begin{pmatrix}-2\\1\\2\end{pmatrix} +12\begin{pmatrix}-1\\1\\2\end{pmatrix}}\]
+                    </div>
+                </details>
+            </li><br>
+            <li>
+                <details>
+                    <summary>
+                        (5)<br>
+                        　\( (x, y) \) を \( \theta \) rad回転させた \( (x', y') \) は基底ベクトルを用いて以下のように表せる。<br><br>
+                        　\( \begin{pmatrix} x' \\ y' \end{pmatrix} = x\begin{pmatrix} \cos \theta \\ \sin \theta \end{pmatrix} + y\begin{pmatrix} -\sin \theta \\ \cos \theta \end{pmatrix} \) <br><br>
+                        　これを用いて、正弦と余弦の加法定理を証明せよ。
+                    </summary>
+                    <div class="content">
+                        <p>答え：下記参照</p>
+                        <p>解説：</p>
+                        <p>\( (\cos \alpha, \sin \alpha) \) を \( \pm \theta \) rad回転させると考えると</p>
+                        \[
+                        \begin{aligned}
+                        \begin{pmatrix}
+                        \cos(\alpha \pm \theta)\\
+                        \sin(\alpha \pm \theta)
+                        \end{pmatrix}
+                        &=
+                        \cos\alpha
+                        \begin{pmatrix}
+                        \cos \pm\theta\\
+                        \sin \pm\theta
+                        \end{pmatrix}
+                        +
+                        \sin\alpha
+                        \begin{pmatrix}
+                        -\sin \pm\theta\\
+                        \cos \pm\theta
+                        \end{pmatrix}\\
+                        &=
+                        \cos\alpha
+                        \begin{pmatrix}
+                        \cos \theta\\
+                        \pm\sin \theta
+                        \end{pmatrix}
+                        +
+                        \sin\alpha
+                        \begin{pmatrix}
+                        \mp\sin \theta\\
+                        \cos \theta
+                        \end{pmatrix}\\
+                        &=
+                        \begin{pmatrix}
+                        \cos\alpha\cos\theta \mp \sin\alpha\sin\theta\\
+                        \sin\alpha\cos\theta \pm \cos\alpha\sin\theta
+                        \end{pmatrix}
+                        \end{aligned}　(複合同順)
+                        \]
+                        したがって、成分を比較して、
+                        \[
+                        \begin{aligned}
+                        \cos(\alpha \pm \theta)
+                        &=\cos\alpha\cos\theta \mp \sin\alpha\sin\theta\\
+                        \sin(\alpha \pm \theta)
+                        &=\sin\alpha\cos\theta \pm \cos\alpha\sin\theta
+                        \end{aligned}　(複合同順)
+                        \]
+                        Q.E.D.
+                    </div>
+                </details>
+            </li>
+        </ul>
+        <ul class="accordion">
+    </div>
+    <div class="footer"></div>
+    <script src="./home.js"></script>
+</body>
+</html>

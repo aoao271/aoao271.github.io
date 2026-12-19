@@ -194,3 +194,64 @@ ul {
 .footer p {
     text-align: center;
 }
+
+.int-lim {
+    width: 50%;
+    margin: 0 auto;
+}
+
+.accordion {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+/* 各メニュー */
+.accordion li {
+    margin-bottom: 10px;
+}
+
+details {
+    background-color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+/* メニューの見出し */
+summary {
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+}
+
+/* デフォルトの三角形を非表示 */
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* 右側のアイコン */
+summary::after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    font-size: 20px;
+}
+
+/* 開いたときのアイコン */
+details[open] summary::after {
+    content: "−";
+}
+
+/* メニューの内容 */
+.content {
+    padding: 10px 20px;
+    border-top: 1px solid #eee;
+    background-color: #fafafa;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.content mjx-container[display="true"] {
+    max-width: 100%;
+}
